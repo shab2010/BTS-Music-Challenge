@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTS Music Challenge 💜</title>
+
+<style>
+:root {
+    --pink: #f5a9d2;
+    --purple: #a995ff;
+    --glass: rgba(20,16,37,.85);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    color: white;
+    background:
+        linear-gradient(135deg,rgba(13,10,27,.82),rgba(53,26,66,.72)),
+        url("assets/bts-fondo.jpg") center/cover fixed;
+}
+
+.page {
+    width: min(900px,92%);
+    margin: auto;
+    padding: 35px 0;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: var(--pink);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(2rem,6vw,3.5rem);
+    margin: 12px 0;
+}
+
+h1 span {
+    color: var(--pink);
+}
+
+.subtitle {
+    color: #eee6fa;
+}
+
+.panel {
+    background: var(--glass);
+    border: 1px solid rgba(245,169,210,.45);
+    border-radius: 23px;
+    padding: clamp(20px,4vw,35px);
+    box-shadow: 0 18px 55px rgba(0,0,0,.35);
+    backdrop-filter: blur(12px);
+}
+
+.intro {
+    text-align: center;
+}
+
+.intro p {
+    line-height: 1.7;
+    color: #ddd4e9;
+    margin: 15px 0;
+}
+
+.pill {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: rgba(169,149,255,.2);
+    color: #e5dcff;
+    font-size: 13px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 13px 23px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.primary {
+    margin-top: 15px;
+    min-width: 220px;
+    background: linear-gradient(100deg,#f5a9d2,#c3b4ff);
+    color: #21152e;
+    letter-spacing: 2px;
+    box-shadow: 0 0 25px rgba(196,165,255,.4);
+}
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+.purple-message {
+    color: var(--pink);
+    margin-top: 15px;
+    opacity: 0;
+    transition: .5s;
+}
+
+.purple-message.show {
+    opacity: 1;
+}
+
+.glow {
+    animation: glow .9s ease;
+}
+
+@keyframes glow {
+    50% {
+        box-shadow: 0 0 40px rgba(211,173,255,.8);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.progress-track {
+    height: 8px;
+    background: rgba(255,255,255,.15);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,var(--pink),var(--purple));
+    transition: width .3s;
+}
+
+.category {
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: clamp(1.25rem,4vw,1.8rem);
+    line-height: 1.4;
+    margin: 12px 0 20px;
+}
+
+.audio-box {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 15px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+audio {
+    width: 100%;
+}
+
+.audio-note {
+    color: #ddd4e9;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answer {
+    text-align: left;
+    color: white;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 13px;
+    padding: 15px;
+    font-weight: normal;
+}
+
+.answer.selected {
+    border: 2px solid var(--pink);
+}
+
+.answer.correct {
+    border: 2px solid #8be0b2;
+    background: rgba(70,190,130,.2);
+}
+
+.answer.wrong {
+    border: 2px solid #ff929e;
+    background: rgba(255,90,110,.2);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.controls button {
+    background: linear-gradient(100deg,#f5a9d2,#c3b4ff);
+    color: #21152e;
+}
+
+.feedback {
+    color: #ddd4e9;
+    font-size: 14px;
+    min-height: 24px;
+}
+
+.result {
+    text-align: center;
+}
+
+.score {
+    font-size: 65px;
+    color: var(--pink);
+    font-weight: bold;
+    margin: 15px;
+}
+
+.result p {
+    color: #ddd4e9;
+    line-height: 1.7;
+}
+
+.field {
+    display: block;
+    text-align: left;
+    margin: 18px 0;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 16px;
+}
+
+input::placeholder {
+    color: #ccc;
+}
+
+.small {
+    font-size: 12px;
+    color: #c9bfd8;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    color: #ddd4e9;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .topline {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .controls button {
+        width: 100%;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+<header>
+    <div class="eyebrow">BANGTAN SONYEONDAN · ARMY</div>
+    <h1>BTS <span>Music Challenge</span> ♡</h1>
+    <p class="subtitle">¿Qué tanto reconoces estas canciones?</p>
+</header>
+
+<!-- BIENVENIDA -->
+
+<section id="welcome" class="panel intro">
+
+    <span class="pill">10 preguntas · 4 canciones · 1 desafío</span>
+
+    <h2>¡Hola, ARMY! 💜</h2>
+
+    <p>
+        Prepárate para demostrar cuánto conoces la música
+        de BTS. Escucha atentamente cada fragmento y
+        selecciona la respuesta correcta.
+    </p>
+
+    <p>
+        Habrá intros, partes de rap, instrumentales
+        y fragmentos vocales de Jungkook.
+    </p>
+
+    <button class="primary" id="startBtn">
+        <span class="heart">💜</span>
+        I PURPLE YOU
+        <span class="heart">💜</span>
+    </button>
+
+    <p class="purple-message" id="purpleMessage"></p>
+
+</section>
+
+<!-- CUESTIONARIO -->
+
+<section id="quiz" class="panel hidden">
+
+    <div class="topline">
+        <span class="pill" id="counter">Pregunta 1 de 10</span>
+        <span class="category" id="category">Intro</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <h2 id="question"></h2>
+
+    <div class="audio-box">
+
+        <audio id="player" controls preload="metadata">
+            Tu navegador no puede reproducir este audio.
+        </audio>
+
+        <p class="audio-note" id="audioNote">
+            Escucha el fragmento para responder.
+        </p>
+
+    </div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="controls">
+
+        <div class="feedback" id="feedback">
+            Selecciona una opción.
+        </div>
+
+        <button id="nextBtn" disabled>
+            Siguiente pregunta
+        </button>
+
+    </div>
+
+</section>
+
+<!-- RESULTADOS -->
+
+<section id="result" class="panel result hidden">
+
+    <span class="pill">BTS Music Challenge completado</span>
+
+    <h2>¡Terminaste el desafío, ARMY! 💜</h2>
+
+    <div class="score" id="score">0/10</div>
+
+    <p id="message"></p>
+
+    <h2 style="font-size:22px;margin-top:30px;">
+        Enviar resultado 💌
+    </h2>
+
+    <p>
+        Escribe tu nombre para identificar tu resultado.
+    </p>
+
+    <label class="field">
+        Tu nombre:
+        <input
+            type="text"
+            id="participant"
+            placeholder="Escribe tu nombre"
+            maxlength="60">
+    </label>
+
+    <button id="sendBtn" class="primary">
+        Enviar mi resultado
+    </button>
+
+    <p class="small" id="sendStatus">
+        Tu puntuación será enviada por correo.
+    </p>
+
+    <button id="againBtn" class="primary">
+        Volver a jugar ♡
+    </button>
+
+</section>
+
+<footer>
+    Hecho con ♡ para ARMY · BTS
+</footer>
+
+</main>
+
+<script>
+
+// PREGUNTAS Y RESPUESTAS
+
+const questions = [
+
+{
+    type: "Intro · máximo 5 segundos",
+    text: "¿Cuál es la canción de la intro de este fragmento?",
+    audio: "assets/audio/p01-intro-film-out.mp3",
+    limit: 5,
+    options: ["Film out","For you","Stay gold","Wishing on a star"],
+    answer: "Film out"
+},
+
+{
+    type: "Intro · máximo 5 segundos",
+    text: "¿Cuál es la canción de la intro de este fragmento?",
+    audio: "assets/audio/p02-intro-stay-gold.mp3",
+    limit: 5,
+    options: ["For you","Wishing on a star","Stay gold","Film out"],
+    answer: "Stay gold"
+},
+
+{
+    type: "Rap · identifica al integrante",
+    text: "¿Quién canta esta parte de la canción?",
+    audio: "assets/audio/p03-rap-rm.mp3",
+    options: ["RM","SUGA","j-hope","Jungkook"],
+    answer: "RM"
+},
+
+{
+    type: "Rap · identifica al integrante",
+    text: "¿Quién canta esta parte de la canción?",
+    audio: "assets/audio/p04-rap-suga.mp3",
+    options: ["Jimin","SUGA","Jin","RM"],
+    answer: "SUGA"
+},
+
+{
+    type: "Rap · identifica al integrante",
+    text: "¿Quién canta esta parte de la canción?",
+    audio: "assets/audio/p05-rap-jhope.mp3",
+    options: ["Jungkook","V","j-hope","SUGA"],
+    answer: "j-hope"
+},
+
+{
+    type: "Instrumental · reconoce la canción",
+    text: "¿Cuál es el nombre de la canción de este instrumental?",
+    audio: "assets/audio/p06-instrumental-for-you.mp3",
+    options: ["Stay gold","Film out","For you","Wishing on a star"],
+    answer: "For you"
+},
+
+{
+    type: "Instrumental · reconoce la canción",
+    text: "¿Cuál es el nombre de la canción de este instrumental?",
+    audio: "assets/audio/p07-instrumental-wishing-on-a-star.mp3",
+    options: ["Wishing on a star","For you","Stay gold","Film out"],
+    answer: "Wishing on a star"
+},
+
+{
+    type: "Instrumental · reconoce la canción",
+    text: "¿Cuál es el nombre de la canción de este instrumental?",
+    audio: "assets/audio/p08-instrumental-film-out.mp3",
+    options: ["For you","Film out","Wishing on a star","Stay gold"],
+    answer: "Film out"
+},
+
+{
+    type: "Voz de Jungkook",
+    text: "¿Cuál es el nombre de la canción?",
+    audio: "assets/audio/p09-jungkook-stay-gold.mp3",
+    options: ["Wishing on a star","Film out","Stay gold","For you"],
+    answer: "Stay gold"
+},
+
+{
+    type: "Voz de Jungkook",
+    text: "¿Cuál es el nombre de la canción?",
+    audio: "assets/audio/p10-jungkook-for-you.mp3",
+    options: ["Film out","For you","Stay gold","Wishing on a star"],
+    answer: "For you"
+}
+
+];
+
+// VARIABLES
+
+let current = 0;
+let chosen = null;
+let score = 0;
+
+const $ = id => document.getElementById(id);
+const player = $("player");
+
+// MOSTRAR PREGUNTAS
+
+function showQuestion() {
+
+    chosen = null;
+
+    const q = questions[current];
+
+    $("counter").textContent =
+        `Pregunta ${current + 1} de ${questions.length}`;
+
+    $("category").textContent = q.type;
+    $("question").textContent = q.text;
+
+    $("progress").style.width =
+        `${(current / questions.length) * 100}%`;
+
+    $("feedback").textContent = "Selecciona una opción.";
+
+    $("nextBtn").disabled = true;
+
+    $("nextBtn").textContent =
+        current === questions.length - 1
+        ? "Ver resultado"
+        : "Siguiente pregunta";
+
+    $("audioNote").textContent = q.limit
+        ? "Este fragmento se detendrá automáticamente después de 5 segundos."
+        : "Escucha el fragmento completo antes de responder.";
+
+    player.pause();
+    player.src = q.audio;
+    player.load();
+
+    const box = $("answers");
+    box.innerHTML = "";
+
+    q.options.forEach(option => {
+
+        const btn = document.createElement("button");
+
+        btn.className = "answer";
+        btn.type = "button";
+        btn.textContent = option;
+
+        btn.addEventListener("click", () => {
+            selectAnswer(option, btn);
+        });
+
+        box.appendChild(btn);
+
+    });
+
+}
+
+// SELECCIONAR RESPUESTA
+
+function selectAnswer(option, button) {
+
+    if (chosen !== null) return;
+
+    chosen = option;
+
+    const q = questions[current];
+
+    if (option === q.answer) {
+
+        score++;
+
+        $("feedback").textContent =
+            "¡Respuesta correcta! 💜";
+
+        button.classList.add("correct");
+
+    } else {
+
+        $("feedback").textContent =
+            "¡Buen intento! La respuesta correcta era: " +
+            q.answer + ".";
+
+        button.classList.add("wrong");
+
+    }
+
+    [...$("answers").children].forEach(btn => {
+
+        btn.disabled = true;
+
+        if (btn.textContent === q.answer) {
+            btn.classList.add("correct");
+        }
+
+    });
+
+    $("nextBtn").disabled = false;
+
+}
+
+// LIMITAR INTROS A 5 SEGUNDOS
+
+player.addEventListener("timeupdate", () => {
+
+    const q = questions[current];
+
+    if (q && q.limit && player.currentTime >= q.limit) {
+
+        player.pause();
+        player.currentTime = q.limit;
+
+    }
+
+});
+
+// BOTÓN I PURPLE YOU
+
+$("startBtn").addEventListener("click", () => {
+
+    const welcome = $("welcome");
+    const message = $("purpleMessage");
+    const button = $("startBtn");
+
+    button.disabled = true;
+
+    button.innerHTML = "💜 PURPLE FOREVER 💜";
+
+    message.textContent =
+        "Un pequeño momento morado para ti, ARMY...";
+
+    message.classList.add("show");
+    welcome.classList.add("glow");
+
+    setTimeout(() => {
+
+        welcome.classList.add("hidden");
+        $("quiz").classList.remove("hidden");
+
+        button.disabled = false;
+
+        showQuestion();
+
+    }, 1100);
+
+});
+
+// SIGUIENTE PREGUNTA
+
+$("nextBtn").addEventListener("click", () => {
+
+    if (chosen === null) return;
+
+    player.pause();
+
+    current++;
+
+    if (current < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+});
+
+// MOSTRAR RESULTADO
+
+function showResult() {
+
+    $("quiz").classList.add("hidden");
+    $("result").classList.remove("hidden");
+
+    $("score").textContent =
+        `${score}/${questions.length}`;
+
+    $("message").textContent =
+        score === 10
+        ? "¡Increíble! Eres una ARMY experta. 💜"
+        : score >= 7
+        ? "¡Muy bien! Conoces bastante estas canciones. 💜"
+        : score >= 4
+        ? "¡Buen trabajo! Sigue disfrutando la música de BTS."
+        : "¡No te desanimes! Vuelve a escuchar las canciones y prueba otra vez. ♡";
+
+}
+
+// CONFIGURACIÓN DE NOTIFICACIONES
+
+// Pega aquí tu endpoint de Formspree.
+
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/maejpoae";
+
+// ENVIAR RESULTADO
+
+$("sendBtn").addEventListener("click", async () => {
+
+    const name = $("participant").value.trim();
+
+    if (!name) {
+
+        $("sendStatus").textContent =
+            "Escribe tu nombre antes de enviar.";
+
+        $("participant").focus();
+
+        return;
+
+    }
+
+    if (!FORMSPREE_ENDPOINT) {
+
+        $("sendStatus").textContent =
+            "Falta configurar Formspree en el código.";
+
+        return;
+
+    }
+
+    const btn = $("sendBtn");
+
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+
+    const payload = new FormData();
+
+    payload.append("Nombre", name);
+
+    payload.append(
+        "Puntuación",
+        `${score}/${questions.length}`
+    );
+
+    payload.append(
+        "Porcentaje",
+        `${Math.round(score / questions.length * 100)}%`
+    );
+
+    payload.append(
+        "Actividad",
+        "BTS Music Challenge"
+    );
+
+    try {
+
+        const response = await fetch(
+            FORMSPREE_ENDPOINT,
+            {
+                method: "POST",
+                body: payload,
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Error al enviar");
+        }
+
+        $("sendStatus").textContent =
+            "¡Resultado enviado correctamente! Gracias por jugar. 💜";
+
+        btn.textContent = "Resultado enviado";
+
+    } catch (error) {
+
+        $("sendStatus").textContent =
+            "No se pudo enviar. Revisa tu conexión y configuración.";
+
+        btn.disabled = false;
+        btn.textContent = "Intentar de nuevo";
+
+    }
+
+});
+
+// VOLVER A JUGAR
+
+$("againBtn").addEventListener("click", () => {
+
+    current = 0;
+    score = 0;
+    chosen = null;
+
+    player.pause();
+
+    $("result").classList.add("hidden");
+    $("welcome").classList.remove("hidden");
+
+    $("participant").value = "";
+
+    $("sendStatus").textContent =
+        "Puedes enviar nuevamente tu resultado al terminar.";
+
+    $("sendBtn").disabled = false;
+    $("sendBtn").textContent = "Enviar mi resultado";
+
+});
+
+</script>
+
+</body>
+</html>
